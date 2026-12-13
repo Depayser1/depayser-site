@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-
 import { useT } from "@/components/LanguageProvider";
+import { Wordmark } from "@/components/Logo";
 import { siteConfig } from "@/data/site";
 
 export function Footer() {
@@ -11,22 +10,17 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="brand footer-brand">
-            <span className="brand-mark" aria-hidden="true">
-              <Image src="/brand/marca-conceitual-trim.png" alt="" width={44} height={48} />
-            </span>
-            <span className="brand-wordmark">
-              <Image src="/brand/wordmark-depayser.png" alt="Dépayser Paris" width={131} height={30} />
-            </span>
-          </div>
-          <p>{t.footer.tagline}</p>
+          <Wordmark className="wm-footer" />
+          <p className="footer-tagline">{t.footer.tagline}</p>
         </div>
         <div>
           <strong>{t.footer.contato}</strong>
           <p>
             <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             <br />
-            {siteConfig.whatsappDisplay}
+            <a href={`https://wa.me/${siteConfig.whatsappRaw}`} target="_blank" rel="noreferrer">
+              {siteConfig.whatsappDisplay}
+            </a>
           </p>
         </div>
         <div>
